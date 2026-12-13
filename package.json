@@ -41,6 +41,13 @@
       "extendInfo": {
         "LSUIElement": true
       }
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "kol2000",
+        "repo": "homeassistant-desktop"
+      }
+    ]
   }
 }
