@@ -46,6 +46,7 @@ let mainWindow;
 let tray;
 let updateCheckerInterval;
 let availabilityCheckerInterval;
+let availabilityCheckInProgress = false;
 
 function registerKeyboardShortcut() {
   globalShortcut.register('CommandOrControl+Alt+X', () => {
@@ -104,24 +105,52 @@ function checkAutoStart() {
 function availabilityCheck() {
   const instance = currentInstance();
 
-  if (!instance) {
+  if (!instance || availabilityCheckInProgress) {
     return;
   }
 
-  let url = new URL(instance);
+  let url;
+  try {
+    url = new URL(instance);
+  } catch (error) {
+    logger.error('Invalid Home Assistant URL:', error);
+    return;
+  }
+
+  availabilityCheckInProgress = true;
   const request = net.request(`${url.origin}/auth/providers`);
+  let settled = false;
+  const finish = () => {
+    if (settled) {
+      return;
+    }
+
+    settled = true;
+    clearTimeout(timeout);
+    availabilityCheckInProgress = false;
+  };
+  const timeout = setTimeout(() => {
+    logger.warn('Home Assistant availability check timed out');
+    request.abort();
+    finish();
+    showError(true);
+  }, 5000);
 
   request.on('response', async (response) => {
-    if (response.statusCode !== 200) {
-      logger.error('Response error: ' + response);
-      await showError(true);
+    finish();
+
+    if (response.statusCode === 200) {
+      await showError(false);
+      return;
     }
+
+    logger.warn(`Home Assistant availability check returned HTTP ${response.statusCode}`);
+    await showError(true);
   });
 
   request.on('error', async (error) => {
-    logger.error(error);
-    clearInterval(availabilityCheckerInterval);
-    availabilityCheckerInterval = null;
+    finish();
+    logger.warn('Home Assistant availability check failed:', error);
     await showError(true);
 
     if (config.get('automaticSwitching')) {
