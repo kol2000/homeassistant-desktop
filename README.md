@@ -1,46 +1,34 @@
-# Home Assistant - Desktop
+# Home Assistant Desktop for Windows
 
-Desktop App (Windows / macOS / Linux) for [Home Assistant](https://www.home-assistant.io/) built with [Electron](https://www.electronjs.org)
+A small Windows tray application that opens a Home Assistant instance in an Electron window.
 
-![Home Assistant - Desktop](https://raw.githubusercontent.com/iprodanovbg/homeassistant-desktop/master/media/screenshot.png)
+This fork targets Windows x64 only. It adds automatic recovery when Home Assistant or the network becomes temporarily unavailable.
 
-This project is fork from [mrvnklm/homeassistant-desktop](https://github.com/mrvnklm/)
+## Features
 
-## Installation
+- Open Home Assistant from the Windows notification area
+- Save and switch between multiple Home Assistant instances
+- Discover Home Assistant instances with Bonjour
+- Automatically retry the connection after a network interruption
+- Keep the tray menu, keyboard shortcut, fullscreen, and detached-window options
 
-Just download the latest version for your platform from the [release section](https://github.com/iprodanovbg/homeassistant-desktop/releases/latest) to install Home Assistant
+## Build
 
-## Usage / Features
+Requirements: Node.js and npm.
 
-- hover / click the tray icon to open the app
-- supports multiple instances of Home Assistant (including automatic switching)
-- automatic instance discovery using bonjour
-- right-click context menu for settings / reset / quit the app
-- global keyboard shortcut (Cmd/Ctrl + Alt + X) can be enabled to show / hide Home Assistant
-- fullscreen mode (Cmd/Ctrl + Alt + Return)
-- automatic updates (if not disabled in context menu)
+```powershell
+npm install
+npm run build-local-win
+```
 
-## Notes
+The Windows x64 installer is written to `dist`.
 
-- if using "detached window" on Windows, instead of dragging, you have to resize it to move it
+Tagged releases are built by GitHub Actions on Windows. Create a tag such as `v1.5.4` to build a release.
 
-## Contributing
+## Upstream
 
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+This is a Windows-focused fork of [iprodanovbg/homeassistant-desktop](https://github.com/iprodanovbg/homeassistant-desktop), itself based on [mrvnklm/homeassistant-desktop](https://github.com/mrvnklm/homeassistant-desktop).
 
-## License and Author
+## License
 
-Copyright 2022, [Ivan Prodanov](https://github.com/iprodanovbg)\
-Copyright 2020-2021, [Marvin Kelm](https://github.com/mrvnklm)
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    https://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
+Licensed under the Apache License 2.0. See [LICENSE.md](LICENSE.md).
