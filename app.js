@@ -131,24 +131,32 @@ function availabilityCheck() {
   }, 5000);
 
   request.on('response', async (response) => {
-    finish();
+    response.resume();
 
-    if (response.statusCode === 200) {
-      await showError(false);
-      return;
+    try {
+      if (response.statusCode === 200) {
+        await showError(false);
+        return;
+      }
+
+      logger.warn(`Home Assistant availability check returned HTTP ${response.statusCode}`);
+      await showError(true);
+    } finally {
+      finish();
     }
-
-    logger.warn(`Home Assistant availability check returned HTTP ${response.statusCode}`);
-    await showError(true);
   });
 
   request.on('error', async (error) => {
-    finish();
     logger.warn('Home Assistant availability check failed:', error);
-    await showError(true);
 
-    if (config.get('automaticSwitching')) {
-      checkForAvailableInstance();
+    try {
+      await showError(true);
+
+      if (config.get('automaticSwitching')) {
+        checkForAvailableInstance();
+      }
+    } finally {
+      finish();
     }
   });
 
