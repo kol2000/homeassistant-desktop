@@ -17,13 +17,7 @@ const Bonjour = require('bonjour-service');
 const bonjour = new Bonjour.Bonjour();
 const logger = require('electron-log');
 const config = require('./config');
-const updateUrl = `https://update.iprodanov.com/files`;
-
 autoUpdater.logger = logger;
-autoUpdater.setFeedURL({
-  provider: 'generic',
-  url: updateUrl,
-});
 logger.catchErrors();
 logger.info(`${app.name} started`);
 logger.info(`Platform: ${process.platform} ${process.arch}`);
