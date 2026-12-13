@@ -4,7 +4,7 @@
     "type": "git",
     "url": "https://github.com/kol2000/homeassistant-desktop"
   },
-  "version": "1.5.3",
+  "version": "1.5.4",
   "description": "Home Assistant desktop application for Windows",
   "author": "Ivan Prodanov",
   "license": "Apache-2.0",
@@ -48,6 +48,11 @@
         "owner": "kol2000",
         "repo": "homeassistant-desktop"
       }
-    ]
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
   }
 }
